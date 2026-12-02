@@ -1,0 +1,21 @@
+# --- Secrete /environment
+.env
+.env.*
+!.env.example
+
+# --- Build output / binaries ---
+/bin/
+/tmp/
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# --- IDE / OS ---
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
