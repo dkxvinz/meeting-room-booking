@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: meeting-room-db
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    ports:
+      - "${DB_PORT}:5432"  
+      #5432 port บนเครื่องเรา : port ใน container
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # เก็บข้อมูลไว้นอก container  ปิด/เปิดใหม่ข้อมูลไม่หาย
+    healthcheck:
+    #healthcheck ตรวจว่า DB พร้อมรับ connection จริง ใช้สิ่งนี้ให้ app รอจนกว่า DB พร้อม
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  pgdata:
