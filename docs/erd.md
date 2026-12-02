@@ -9,7 +9,7 @@ erDiagram
 users{
      bigint id PK
      varchar(100) name "NOT NULL"
-     varchar(255) email UK "NOT NULL"
+     varchar(200) email UK "NOT NULL"
      varchar(20) role "NOT NULL, CHECK employee|admin"
      timestamptz created_at "NOT NULL"
 }
