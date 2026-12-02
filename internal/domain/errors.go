@@ -1,0 +1,52 @@
+package domain
+
+import "net/http"
+
+type AppError struct {
+	Code       string // รหัสให้โปรแกรมอ่าน เช่น "ROOM_NOT_AVAILABLE"
+	Message    string // ข้อความให้คนอ่าน เช่น "ห้องไม่ว่างในช่วงเวลาที่เลือก"
+	HTTPStatus int    // เช่น 409
+}
+
+func (e *AppError) Error() string {
+	return e.Code + ": " + e.Message
+}
+
+// WithMessage สร้าง AppError ตัวใหม่ที่มี code และ status เดิมแต่ข้อความใหม่
+// ไม่แก้ตัวแปรกลาง เพราะทุก request ใช้ร่วมกัน
+func (e *AppError) WithMessage(msg string) *AppError {
+	return &AppError{
+		Code:       e.Code,
+		Message:    msg,
+		HTTPStatus: e.HTTPStatus,
+	}
+}
+
+// Is ทำให้ errors.Is เทียบ AppError ด้วย Code แทนการเทียบ pointer
+// จึงยังใช้ได้แม้ error ถูกสร้างใหม่ด้วย WithMessage
+func (e *AppError) Is(target error) bool {
+	t, ok := target.(*AppError)
+	return ok && t.Code == e.Code
+}
+
+var (
+	ErrValidation = &AppError{
+		Code:       "VALIDATION_ERROR",
+		Message:    "ข้อมูลไม่ถูกต้อง",
+		HTTPStatus: http.StatusBadRequest}
+
+	ErrUnauthenticated = &AppError{
+		Code:       "UNAUTHENTICATED",
+		Message:    "ไม่มี X-User-ID หรือไม่พบผู้ใช้",
+		HTTPStatus: http.StatusUnauthorized}
+
+	ErrForbidden = &AppError{
+		Code:       "FORBIDDEN",
+		Message:    "ไม่มีสิทธิ์ทำรายการนี้",
+		HTTPStatus: http.StatusForbidden}
+
+	ErrInternalServerError = &AppError{
+		Code:       "INTERNAL_SERVER_ERROR",
+		Message:    "พบข้อผิดพลาดภายในเซิร์ฟเวอร์",
+		HTTPStatus: http.StatusInternalServerError}
+)
