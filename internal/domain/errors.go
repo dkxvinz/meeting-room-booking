@@ -73,4 +73,10 @@ var (
 		Message:    "ห้องไม่ว่างในช่วงเวลาที่เลือก",
 		HTTPStatus: http.StatusConflict,
 	}
+
+	ErrUserNotFound = &AppError{
+		Code:       "USER_NOT_FOUND",
+		Message:    "ไม่พบผู้ใช้",
+		HTTPStatus: http.StatusNotFound,
+	}
 )

@@ -10,7 +10,9 @@ import (
 
 // Connect เปิดการเชื่อมต่อ PostgreSQL จาก DSN
 func Connect(dsn string) (*gorm.DB, error) {
-	db, err := gorm.Open(postgres.Open(dsn), &gorm.Config{})
+	db, err := gorm.Open(postgres.Open(dsn), &gorm.Config{
+		TranslateError: true, // แปลง error ของ Postgres เป็น error กลางของ gorm เช่น gorm.ErrDuplicatedKey
+	})
 	if err != nil {
 		return nil, fmt.Errorf("connect database: %w", err)
 	}
