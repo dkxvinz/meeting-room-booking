@@ -28,3 +28,11 @@ type Booking struct {
 func (b Booking) IsBookingActive() bool {
 	return b.Status == BookingStatusActive
 }
+
+// BookingFilter คือเงื่อนไขค้นหารายการจองของผู้ใช้
+type BookingFilter struct {
+	From     *time.Time //nil = ไม่กรองวันเริ่ม
+	To       *time.Time // nil = ไม่กรองวันสิ้นสุด
+	Page     int
+	PageSize int
+}

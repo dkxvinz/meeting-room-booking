@@ -49,4 +49,28 @@ var (
 		Code:       "INTERNAL_SERVER_ERROR",
 		Message:    "พบข้อผิดพลาดภายในเซิร์ฟเวอร์",
 		HTTPStatus: http.StatusInternalServerError}
+
+	ErrRoomNotFound = &AppError{
+		Code:       "ROOM_NOT_FOUND",
+		Message:    "ไม่พบห้อง",
+		HTTPStatus: http.StatusNotFound,
+	}
+
+	ErrBookingNotFound = &AppError{
+		Code:       "BOOKING_NOT_FOUND",
+		Message:    "ไม่พบการจอง",
+		HTTPStatus: http.StatusNotFound,
+	}
+
+	ErrRoomNameTaken = &AppError{
+		Code:       "ROOM_NAME_TAKEN",
+		Message:    "อาคารนี้ มีห้องชื่อนี้แล้ว",
+		HTTPStatus: http.StatusConflict,
+	}
+
+	ErrRoomNotAvailable = &AppError{
+		Code:       "ROOM_NOT_AVAILABLE",
+		Message:    "ห้องไม่ว่างในช่วงเวลาที่เลือก",
+		HTTPStatus: http.StatusConflict,
+	}
 )
