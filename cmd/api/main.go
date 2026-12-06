@@ -26,6 +26,9 @@ func main() {
 	if err := postgres.Migrate(ctx, db); err != nil {
 		log.Fatalf("%v", err)
 	}
+	if err := postgres.Seed(ctx, db); err != nil {
+		log.Fatalf("%v", err)
+	}
 
-	log.Println("migration completed")
+	log.Println("migration and seed completed")
 }
