@@ -90,4 +90,34 @@ var (
 		Message:    "จำนวนผู้เข้าร่วมเกินความจุของห้อง",
 		HTTPStatus: http.StatusUnprocessableEntity,
 	}
+
+	ErrBookingInPast = &AppError{
+		Code:       "BOOKING_IN_PAST",
+		Message:    "ไม่สามารถจองเวลาที่ผ่านไปแล้ว",
+		HTTPStatus: http.StatusUnprocessableEntity,
+	}
+
+	ErrInvalidDuration = &AppError{
+		Code:       "INVALID_DURATION",
+		Message:    "ระยะเวลาจองต้องอยู่ระหว่าง 30 นาทีถึง 4 ชั่วโมง",
+		HTTPStatus: http.StatusUnprocessableEntity,
+	}
+
+	ErrBookingTooFarAhead = &AppError{
+		Code:       "BOOKING_TOO_FAR_AHEAD",
+		Message:    "จองล่วงหน้าได้ไม่เกิน 30 วัน",
+		HTTPStatus: http.StatusUnprocessableEntity,
+	}
+
+	ErrBookingAlreadyStarted = &AppError{
+		Code:       "BOOKING_ALREADY_STARTED",
+		Message:    "ยกเลิกไม่ได้เพราะถึงเวลาเริ่มแล้ว",
+		HTTPStatus: http.StatusUnprocessableEntity,
+	}
+	
+	ErrBookingAlreadyCancelled = &AppError{ //ขอยกเลิกสิ่งที่ถูกยกเลิกไปแล้ว
+		Code:       "BOOKING_ALREADY_CANCELLED",
+		Message:    "การจองนี้ถูกยกเลิกไปแล้ว",
+		HTTPStatus: http.StatusConflict,
+	}
 )
