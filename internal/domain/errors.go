@@ -79,4 +79,15 @@ var (
 		Message:    "ไม่พบผู้ใช้",
 		HTTPStatus: http.StatusNotFound,
 	}
+	ErrRoomInactive = &AppError{
+		Code:       "ROOM_INACTIVE",
+		Message:    "ห้องนี้ปิดใช้งาน",
+		HTTPStatus: http.StatusUnprocessableEntity,
+	}
+
+	ErrCapacityExceeded = &AppError{
+		Code:       "CAPACITY_EXCEEDED",
+		Message:    "จำนวนผู้เข้าร่วมเกินความจุของห้อง",
+		HTTPStatus: http.StatusUnprocessableEntity,
+	}
 )
