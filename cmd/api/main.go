@@ -41,5 +41,10 @@ func main() {
 		return c.JSON(fiber.Map{"status": "ok"})
 	})
 
+	// ทุก API หลังบรรทัดนี้ต้องมี X-User-ID
+	app.Use(handler.Auth(postgres.NewUserRepo(db)))
+	app.Get("/me", handler.Me)
+
 	log.Fatal(app.Listen(":8080"))
+
 }
