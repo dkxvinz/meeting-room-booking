@@ -4,8 +4,10 @@ import (
 	"context"
 	"log"
 
+	"github.com/gofiber/fiber/v3"
 	"github.com/joho/godotenv"
 	"github.com/kalab/meeting-room-booking/internal/config"
+	"github.com/kalab/meeting-room-booking/internal/handler"
 	"github.com/kalab/meeting-room-booking/internal/repository/postgres"
 )
 
@@ -31,4 +33,13 @@ func main() {
 	}
 
 	log.Println("migration and seed completed")
+
+	app := fiber.New(fiber.Config{ErrorHandler: handler.ErrorHandler})
+
+	// ใช้เช็กว่า server ทำงานอยู่
+	app.Get("/health", func(c fiber.Ctx) error {
+		return c.JSON(fiber.Map{"status": "ok"})
+	})
+
+	log.Fatal(app.Listen(":8080"))
 }
