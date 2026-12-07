@@ -80,3 +80,38 @@ func (s *BookingService) Create(ctx context.Context, booking *domain.Booking) er
 	booking.Status = domain.BookingStatusActive
 	return s.bookings.CreateIfAvailable(ctx, booking)
 }
+
+// Cancel ยกเลิกการจอง ทำได้เฉพาะเจ้าของหรือ admin และต้องก่อนเวลาเริ่ม
+func (s *BookingService) Cancel(ctx context.Context, user domain.User, bookingID uint) error {
+	// 1. มีการจองนี้ไหม
+	booking, err := s.bookings.FindByID(ctx, bookingID)
+	if err != nil {
+		return err
+	}
+
+	// 2. เป็นเจ้าของหรือ admin ไหม
+	if booking.UserID != user.ID && !user.IsAdmin() {
+		return domain.ErrForbidden
+	}
+
+	// 3. ถูกยกเลิกไปแล้วหรือยัง
+	if !booking.IsBookingActive() {
+		return domain.ErrBookingAlreadyCancelled
+	}
+
+	// 4. เริ่มไปแล้วหรือยัง
+	now := s.now()
+	if !booking.StartTime.After(now) {
+		return domain.ErrBookingAlreadyStarted
+	}
+
+	// 5. ยกเลิกจริง
+	cancelled, err := s.bookings.Cancel(ctx, bookingID, user.ID, now)
+	if err != nil {
+		return err
+	}
+	if !cancelled {
+		return domain.ErrBookingAlreadyCancelled
+	}
+	return nil
+}
