@@ -114,7 +114,7 @@ var (
 		Message:    "ยกเลิกไม่ได้เพราะถึงเวลาเริ่มแล้ว",
 		HTTPStatus: http.StatusUnprocessableEntity,
 	}
-	
+
 	ErrBookingAlreadyCancelled = &AppError{ //ขอยกเลิกสิ่งที่ถูกยกเลิกไปแล้ว
 		Code:       "BOOKING_ALREADY_CANCELLED",
 		Message:    "การจองนี้ถูกยกเลิกไปแล้ว",
