@@ -115,3 +115,27 @@ func (s *BookingService) Cancel(ctx context.Context, user domain.User, bookingID
 	}
 	return nil
 }
+
+// ListMine คืนการจองของผู้ใช้ พร้อมจำนวนทั้งหมด
+// ปรับ Page และ PageSize ใน filter ให้อยู่ในช่วงที่อนุญาต
+func (s *BookingService) ListMine(ctx context.Context, userID uint, filter *domain.BookingFilter) ([]domain.Booking, int64, error) {
+	// 1. ถ้าส่งมาทั้ง from และ to: from ต้องอยู่ก่อน to
+	if filter.From != nil && filter.To != nil && !filter.From.Before(*filter.To) {
+		return nil, 0, domain.ErrValidation.WithMessage("from ต้องอยู่ก่อน to")
+	}
+	// 2. หน้าเริ่มต้นคือหน้า 1
+	if filter.Page < 1 {
+		filter.Page = 1
+	}
+
+	// 3. จำนวนต่อหน้า: ไม่ส่งมาใช้ 20 และห้ามเกิน 100
+	if filter.PageSize < 1 {
+		filter.PageSize = 20
+	}
+	if filter.PageSize > 100 {
+		filter.PageSize = 100
+	}
+
+	// 4. ให้ repo ดึงข้อมูล
+	return s.bookings.ListByUser(ctx, userID, *filter)
+}
