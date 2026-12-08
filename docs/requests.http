@@ -56,7 +56,7 @@ Content-Type: application/json
 
 ### จองห้อง 1 วันที่ 20 ธ.ค. 10:00-11:00 น. ต้องได้ 201 (กดซ้ำได้ 409 เพราะห้องไม่ว่าง)
 POST {{host}}/api/v1/bookings
-X-User-ID: 2
+X-User-ID: 1
 Content-Type: application/json
 
 {
@@ -70,11 +70,11 @@ Content-Type: application/json
 
 ### ดูการจองของฉัน ต้องได้ 200 (จำเลข id ไว้ใช้ยกเลิก)
 GET {{host}}/api/v1/bookings/me?page=1&page_size=10
-X-User-ID: 2
+X-User-ID: 1
 
 ### คนอื่นยกเลิก ต้องได้ 403 (เปลี่ยนเลข 1 เป็น id ที่จองได้)
 POST {{host}}/api/v1/bookings/1/cancel
-X-User-ID: 1
+X-User-ID: 2
 
 ### เจ้าของยกเลิก ต้องได้ 204 (กดซ้ำได้ 409 เพราะยกเลิกไปแล้ว)
 POST {{host}}/api/v1/bookings/1/cancel
