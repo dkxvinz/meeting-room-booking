@@ -9,6 +9,7 @@ import (
 	"github.com/kalab/meeting-room-booking/internal/config"
 	"github.com/kalab/meeting-room-booking/internal/handler"
 	"github.com/kalab/meeting-room-booking/internal/repository/postgres"
+	"github.com/kalab/meeting-room-booking/internal/service"
 )
 
 func main() {
@@ -44,6 +45,14 @@ func main() {
 	// ทุก API หลังบรรทัดนี้ต้องมี X-User-ID
 	app.Use(handler.Auth(postgres.NewUserRepo(db)))
 	app.Get("/me", handler.Me)
+
+	// ประกอบชั้น: repository → service → handler
+	roomRepo := postgres.NewRoomRepo(db)
+	roomHandler := handler.NewRoomHandler(service.NewRoomService(roomRepo))
+
+	api := app.Group("/api/v1")
+	api.Get("/rooms", roomHandler.List)
+	api.Get("/rooms/available", roomHandler.FindAvailable)
 
 	log.Fatal(app.Listen(":8080"))
 

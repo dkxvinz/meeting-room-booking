@@ -1,0 +1,8 @@
+@host = http://localhost:8080
+
+### เช็ก server
+GET {{host}}/health
+
+### หาห้องว่าง
+GET {{host}}/api/v1/rooms/available?start=2026-12-20T03:00:00Z&end=2026-12-20T04:00:00Z&attendees=15
+X-User-ID: 1
