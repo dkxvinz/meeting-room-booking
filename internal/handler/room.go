@@ -132,3 +132,36 @@ func (h *RoomHandler) Create(c fiber.Ctx) error {
 	// 3. ตอบ 201 = สร้างสำเร็จ
 	return c.Status(fiber.StatusCreated).JSON(fiber.Map{"data": toRoomResponse(room)})
 }
+
+// updateRoomRequest คือ JSON ที่ผู้ใช้ส่งมาตอนแก้ไขห้อง
+type updateRoomRequest struct {
+	Name     *string            `json:"name"`
+	Building *string            `json:"building"`
+	Floor    *string            `json:"floor"`
+	Capacity *int               `json:"capacity"`
+	Status   *domain.RoomStatus `json:"status"`
+}
+
+// Update ตอบ PATCH /rooms/:id
+func (h *RoomHandler) Update(c fiber.Ctx) error {
+	// 1. อ่านเลขห้องจาก URL (เหมือน Deactivate)
+	id, err := strconv.ParseUint(c.Params("id"), 10, 32)
+	if err != nil {
+		return domain.ErrValidation.WithMessage("id ต้องเป็นตัวเลข")
+	}
+
+	// 2. อ่าน JSON จาก body (เหมือน Create)
+	var req updateRoomRequest
+	if err := c.Bind().Body(&req); err != nil {
+		return domain.ErrValidation.WithMessage("JSON ไม่ถูกต้อง")
+	}
+
+	// 3. เรียก service
+	room, err := h.rooms.Update(c.Context(), currentUser(c), uint(id), domain.RoomUpdate(req))
+	if err != nil {
+		return err
+	}
+
+	// 4. ตอบ JSON
+	return c.JSON(fiber.Map{"data": toRoomResponse(*room)})
+}

@@ -43,3 +43,12 @@ X-User-ID: 5
 ### ปิดห้องที่ไม่มี ต้องได้ 404
 POST {{host}}/api/v1/rooms/999/deactivate
 X-User-ID: 5
+
+### admin แก้ความจุห้อง 4 ต้องได้ 200 และชื่อยังเหมือนเดิม
+PATCH {{host}}/api/v1/rooms/4
+X-User-ID: 5
+Content-Type: application/json
+
+{
+  "capacity": 40
+}

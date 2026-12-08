@@ -26,3 +26,12 @@ type Room struct {
 func (r Room) IsActive() bool {
 	return r.Status == RoomStatusActive
 }
+
+// RoomUpdate คือข้อมูลห้องที่ต้องการแก้ ช่องที่เป็น nil = ไม่แก้
+type RoomUpdate struct {
+	Name     *string
+	Building *string
+	Floor    *string
+	Capacity *int
+	Status   *RoomStatus
+}

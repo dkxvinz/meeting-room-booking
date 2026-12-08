@@ -57,5 +57,7 @@ func main() {
 	api.Post("/rooms", roomHandler.Create)
 	api.Post("/rooms/:id/deactivate", roomHandler.Deactivate)
 
+	api.Patch("/rooms/:id", roomHandler.Update)
+
 	log.Fatal(app.Listen(":8080"))
 }

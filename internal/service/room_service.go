@@ -65,20 +65,49 @@ func validateRoom(room *domain.Room) error {
 	return nil
 }
 
-// Update แก้ไขห้อง ทำได้เฉพาะ admin
-func (s *RoomService) Update(ctx context.Context, user domain.User, room *domain.Room) error {
+// Update แก้ไขห้องเฉพาะช่องที่ส่งมา ทำได้เฉพาะ admin
+func (s *RoomService) Update(ctx context.Context, user domain.User, id uint, changes domain.RoomUpdate) (*domain.Room, error) {
 	// 1. ต้องเป็น admin
 	if !user.IsAdmin() {
-		return domain.ErrForbidden
+		return nil, domain.ErrForbidden
 	}
 
-	// 2. ตรวจข้อมูลห้อง
+	// 2. หาห้องเดิม
+	room, err := s.rooms.FindByID(ctx, id)
+	if err != nil {
+		return nil, err
+	}
+
+	// 3. เปลี่ยนเฉพาะช่องที่ส่งมา
+	if changes.Name != nil {
+		room.Name = *changes.Name
+	}
+	if changes.Building != nil {
+		room.Building = *changes.Building
+	}
+
+	if changes.Floor != nil {
+		room.Floor = *changes.Floor
+	}
+
+	if changes.Capacity != nil {
+		room.Capacity = *changes.Capacity
+	}
+
+	if changes.Status != nil {
+		room.Status = *changes.Status
+	}
+
+	// 4. ตรวจข้อมูลห้อง
 	if err := validateRoom(room); err != nil {
-		return err
+		return nil, err
 	}
 
-	// 3. บันทึก
-	return s.rooms.Update(ctx, room)
+	// 5. บันทึก
+	if err := s.rooms.Update(ctx, room); err != nil {
+		return nil, err
+	}
+	return room, nil
 }
 
 // List คืนห้องทั้งหมด
