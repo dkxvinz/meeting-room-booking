@@ -17,7 +17,8 @@ func Seed(ctx context.Context, db *gorm.DB) error {
 		{Name: "Suda", Email: "suda@example.com", Role: string(domain.RoleEmployee)},
 		{Name: "Weenai", Email: "weenai@example.com", Role: string(domain.RoleEmployee)},
 		{Name: "Suchat", Email: "suchat@example.com", Role: string(domain.RoleEmployee)},
-		{Name: "Admin", Email: "admin@example.com", Role: string(domain.RoleAdmin)},
+		{Name: "Admin1", Email: "admin1@example.com", Role: string(domain.RoleAdmin)},
+		{Name: "Admin2", Email: "admin2@example.com", Role: string(domain.RoleAdmin)},
 	}
 
 	// ส่วน 2: ข้อมูลห้อง
