@@ -28,6 +28,15 @@ type roomResponse struct {
 	Status   domain.RoomStatus `json:"status"`
 }
 
+// createRoomRequest คือ JSON ที่ผู้ใช้ส่งมาตอนเพิ่มห้อง
+type createRoomRequest struct {
+	Name     string            `json:"name"`
+	Building string            `json:"building"`
+	Floor    string            `json:"floor"`
+	Capacity int               `json:"capacity"`
+	Status   domain.RoomStatus `json:"status"`
+}
+
 func toRoomResponse(r domain.Room) roomResponse {
 	return roomResponse{
 		ID:       r.ID,
@@ -80,4 +89,46 @@ func (h *RoomHandler) FindAvailable(c fiber.Ctx) error {
 
 	// 3. ตอบ JSON
 	return c.JSON(fiber.Map{"data": toRoomResponses(rooms)})
+}
+
+// Deactivate ตอบ POST /rooms/:id/deactivate
+func (h *RoomHandler) Deactivate(c fiber.Ctx) error {
+	// 1. อ่านเลขห้องจาก URL
+	id, err := strconv.ParseUint(c.Params("id"), 10, 32)
+	if err != nil {
+		return domain.ErrValidation.WithMessage("id ต้องเป็นตัวเลข")
+	}
+
+	// 2. เรียก service
+	room, err := h.rooms.Deactivate(c.Context(), currentUser(c), uint(id))
+	if err != nil {
+		return err
+	}
+
+	// 3. ตอบ JSON
+	return c.JSON(fiber.Map{"data": toRoomResponse(*room)})
+}
+
+// Create ตอบ POST /rooms
+func (h *RoomHandler) Create(c fiber.Ctx) error {
+	// 1. อ่าน JSON จาก body
+	var req createRoomRequest
+	if err := c.Bind().Body(&req); err != nil {
+		return domain.ErrValidation.WithMessage("JSON ไม่ถูกต้อง")
+	}
+
+	// 2. เรียก service
+	room := domain.Room{
+		Name:     req.Name,
+		Building: req.Building,
+		Floor:    req.Floor,
+		Capacity: req.Capacity,
+		Status:   req.Status,
+	}
+	if err := h.rooms.Create(c.Context(), currentUser(c), &room); err != nil {
+		return err
+	}
+
+	// 3. ตอบ 201 = สร้างสำเร็จ
+	return c.Status(fiber.StatusCreated).JSON(fiber.Map{"data": toRoomResponse(room)})
 }

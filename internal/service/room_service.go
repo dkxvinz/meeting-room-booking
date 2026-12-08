@@ -101,3 +101,26 @@ func (s *RoomService) FindAvailable(ctx context.Context, start, end time.Time, a
 	// 3. ค้นหา
 	return s.rooms.FindAvailable(ctx, start, end, attendees)
 }
+
+// Deactivate ปิดใช้งานห้อง ทำได้เฉพาะ admin
+func (s *RoomService) Deactivate(ctx context.Context, user domain.User, id uint) (*domain.Room, error) {
+	// 1. ต้องเป็น admin
+	if !user.IsAdmin() {
+		return nil, domain.ErrForbidden
+	}
+
+	// 2. หาห้อง
+	room, err := s.rooms.FindByID(ctx, id)
+	if err != nil {
+		return nil, err
+	}
+
+	// 3. เปลี่ยนสถานะเป็นปิด
+	room.Status = domain.RoomStatusInactive
+
+	// 4. บันทึก
+	if err := s.rooms.Update(ctx, room); err != nil {
+		return nil, err
+	}
+	return room, nil
+}

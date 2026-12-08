@@ -6,3 +6,40 @@ GET {{host}}/health
 ### หาห้องว่าง
 GET {{host}}/api/v1/rooms/available?start=2026-12-20T03:00:00Z&end=2026-12-20T04:00:00Z&attendees=15
 X-User-ID: 1
+
+
+### พนักงานเพิ่มห้อง ต้องได้ 403
+POST {{host}}/api/v1/rooms
+X-User-ID: 1
+Content-Type: application/json
+
+{
+  "name": "Meeting 5",
+  "building": "A",
+  "floor": "4",
+  "capacity": 8
+}
+
+### admin เพิ่มห้อง ต้องได้ 201 (กดซ้ำได้ 409 เพราะชื่อซ้ำ)
+POST {{host}}/api/v1/rooms
+X-User-ID: 5
+Content-Type: application/json
+
+{
+  "name": "Meeting 5",
+  "building": "A",
+  "floor": "4",
+  "capacity": 8
+}
+
+### พนักงานปิดห้อง ต้องได้ 403
+POST {{host}}/api/v1/rooms/4/deactivate
+X-User-ID: 1
+
+### admin ปิดห้อง 4 ต้องได้ 200 และ status เป็น inactive
+POST {{host}}/api/v1/rooms/4/deactivate
+X-User-ID: 5
+
+### ปิดห้องที่ไม่มี ต้องได้ 404
+POST {{host}}/api/v1/rooms/999/deactivate
+X-User-ID: 5

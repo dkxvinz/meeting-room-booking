@@ -54,6 +54,8 @@ func main() {
 	api.Get("/rooms", roomHandler.List)
 	api.Get("/rooms/available", roomHandler.FindAvailable)
 
-	log.Fatal(app.Listen(":8080"))
+	api.Post("/rooms", roomHandler.Create)
+	api.Post("/rooms/:id/deactivate", roomHandler.Deactivate)
 
+	log.Fatal(app.Listen(":8080"))
 }
