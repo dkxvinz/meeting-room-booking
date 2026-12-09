@@ -56,8 +56,8 @@ func validateRoom(room *domain.Room) error {
 	if utf8.RuneCountInString(room.Floor) > 10 {
 		return domain.ErrValidation.WithMessage("ชั้นยาวเกิน 10 ตัวอักษร")
 	}
-	if room.Capacity < 1 {
-		return domain.ErrValidation.WithMessage("ความจุต้องมากกว่า 0")
+	if room.Capacity < 1 || room.Capacity > 1000 {
+		return domain.ErrValidation.WithMessage("ความจุต้องอยู่ระหว่าง 1 ถึง 1000")
 	}
 	if room.Status != domain.RoomStatusActive && room.Status != domain.RoomStatusInactive {
 		return domain.ErrValidation.WithMessage("สถานะต้องเป็น active หรือ inactive")
