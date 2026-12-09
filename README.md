@@ -90,8 +90,7 @@ Remove-Item Env:RUN_DB_TEST
 | 6 | Admin2 | admin |
 
 ## 8. Assumption
-
-- ใช้ `schema.md` แทน `schema.sql` ตามที่โจทย์กำหนดให้ใช้ไฟล์ `.md` ส่วน ERD มีทั้ง `erd.png` และ `erd.md` (ดู unique และ check ได้ใน `erd.md`)
+- ใช้ `schema.md` แทน `schema.sql` ตามที่ได้รับอนุญาตให้ใช้ไฟล์ `.md` ส่วน ERD มีทั้ง `erd.png` และ `erd.md` (ดู unique และ check ได้ใน `erd.md`)
 - ชื่อห้องห้ามซ้ำในอาคารเดียวกัน แต่ต่างอาคารซ้ำได้
 - `floor` เป็นข้อความ เพื่อรองรับชั้นแบบ `B1` หรือ `G`
 - ความจุห้องอยู่ระหว่าง 1 ถึง 1000 คน
