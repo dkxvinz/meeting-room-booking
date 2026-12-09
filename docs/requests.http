@@ -1,27 +1,35 @@
+# กดจากบนลงล่าง ใช้ผู้ใช้จาก seed: 1 Somchai, 2 Suda (employee), 5 Admin1 (admin)
 @host = http://localhost:8080
+@api = {{host}}/api/v1
 
-### เช็ก server
+### เช็ก server: 200
 GET {{host}}/health
 
-### หาห้องว่าง
-GET {{host}}/api/v1/rooms/available?start=2026-12-20T03:00:00Z&end=2026-12-20T04:00:00Z&attendees=15
+### ดูข้อมูลของฉัน: 200
+GET {{host}}/me
 X-User-ID: 1
 
+### ดูข้อมูลของฉัน ไม่พบผู้ใช้: 401
+GET {{host}}/me
+X-User-ID: 999
 
-### พนักงานเพิ่มห้อง ต้องได้ 403
-POST {{host}}/api/v1/rooms
+### ดูห้องทั้งหมด: 200
+GET {{api}}/rooms
 X-User-ID: 1
-Content-Type: application/json
 
-{
-  "name": "Meeting 5",
-  "building": "A",
-  "floor": "4",
-  "capacity": 8
-}
+### ดูห้องทั้งหมด ไม่ส่ง X-User-ID: 401
+GET {{api}}/rooms
 
-### admin เพิ่มห้อง ต้องได้ 201 (กดซ้ำได้ 409 เพราะชื่อซ้ำ)
-POST {{host}}/api/v1/rooms
+### หาห้องว่างพรุ่งนี้ 15 คน: 200
+GET {{api}}/rooms/available?start={{$datetime iso8601 24 h}}&end={{$datetime iso8601 25 h}}&attendees=15
+X-User-ID: 1
+
+### หาห้องว่าง จำนวนคนเป็น 0: 400
+GET {{api}}/rooms/available?start={{$datetime iso8601 24 h}}&end={{$datetime iso8601 25 h}}&attendees=0
+X-User-ID: 1
+
+### เพิ่มห้อง: 201 (กดซ้ำได้ 409 ROOM_NAME_TAKEN)
+POST {{api}}/rooms
 X-User-ID: 5
 Content-Type: application/json
 
@@ -32,20 +40,20 @@ Content-Type: application/json
   "capacity": 8
 }
 
-### พนักงานปิดห้อง ต้องได้ 403
-POST {{host}}/api/v1/rooms/4/deactivate
+### เพิ่มห้อง โดยพนักงาน: 403
+POST {{api}}/rooms
 X-User-ID: 1
+Content-Type: application/json
 
-### admin ปิดห้อง 4 ต้องได้ 200 และ status เป็น inactive
-POST {{host}}/api/v1/rooms/4/deactivate
-X-User-ID: 5
+{
+  "name": "Meeting 6",
+  "building": "A",
+  "floor": "4",
+  "capacity": 8
+}
 
-### ปิดห้องที่ไม่มี ต้องได้ 404
-POST {{host}}/api/v1/rooms/999/deactivate
-X-User-ID: 5
-
-### admin แก้ความจุห้อง 4 ต้องได้ 200 และชื่อยังเหมือนเดิม
-PATCH {{host}}/api/v1/rooms/4
+### แก้ไขห้อง 4 เฉพาะความจุ: 200
+PATCH {{api}}/rooms/4
 X-User-ID: 5
 Content-Type: application/json
 
@@ -53,29 +61,75 @@ Content-Type: application/json
   "capacity": 40
 }
 
+### แก้ไขห้อง ความจุผิด: 400
+PATCH {{api}}/rooms/4
+X-User-ID: 5
+Content-Type: application/json
 
-### จองห้อง 1 วันที่ 20 ธ.ค. 10:00-11:00 น. ต้องได้ 201 (กดซ้ำได้ 409 เพราะห้องไม่ว่าง)
-POST {{host}}/api/v1/bookings
+{
+  "capacity": 0
+}
+
+### ปิดห้อง 4: 200
+POST {{api}}/rooms/4/deactivate
+X-User-ID: 5
+
+### ปิดห้องที่ไม่มี: 404
+POST {{api}}/rooms/999/deactivate
+X-User-ID: 5
+
+### จองห้อง 1 พรุ่งนี้ 1 ชั่วโมง: 201
+# @name booking
+POST {{api}}/bookings
 X-User-ID: 1
 Content-Type: application/json
 
 {
   "room_id": 1,
-  "title": "ประชุมทีม SS",
+  "title": "ประชุมทีม",
   "attendees": 5,
-  "start_time": "2026-12-20T03:00:00Z",
-  "end_time": "2026-12-20T04:00:00Z"
+  "start_time": "{{$datetime iso8601 24 h}}",
+  "end_time": "{{$datetime iso8601 25 h}}"
 }
 
+### จองซ้อนกับรายการข้างบน: 409
+POST {{api}}/bookings
+X-User-ID: 2
+Content-Type: application/json
 
-### ดูการจองของฉัน ต้องได้ 200 (จำเลข id ไว้ใช้ยกเลิก)
-GET {{host}}/api/v1/bookings/me?page=1&page_size=10
+{
+  "room_id": 1,
+  "title": "ประชุมซ้อน",
+  "attendees": 5,
+  "start_time": "{{$datetime iso8601 24 h}}",
+  "end_time": "{{$datetime iso8601 25 h}}"
+}
+
+### จองเกินความจุ ห้อง 3 จุ 10 คน: 422
+POST {{api}}/bookings
+X-User-ID: 1
+Content-Type: application/json
+
+{
+  "room_id": 3,
+  "title": "ประชุมใหญ่",
+  "attendees": 11,
+  "start_time": "{{$datetime iso8601 24 h}}",
+  "end_time": "{{$datetime iso8601 25 h}}"
+}
+
+### ดูการจองของฉัน: 200
+GET {{api}}/bookings/me?page=1&page_size=10
 X-User-ID: 1
 
-### คนอื่นยกเลิก ต้องได้ 403 (เปลี่ยนเลข 1 เป็น id ที่จองได้)
-POST {{host}}/api/v1/bookings/1/cancel
+### ดูการจองของฉัน page ไม่ใช่ตัวเลข: 400
+GET {{api}}/bookings/me?page=abc
+X-User-ID: 1
+
+### ยกเลิกการจองของคนอื่น: 403
+POST {{api}}/bookings/{{booking.response.body.$.data.id}}/cancel
 X-User-ID: 2
 
-### เจ้าของยกเลิก ต้องได้ 204 (กดซ้ำได้ 409 เพราะยกเลิกไปแล้ว)
-POST {{host}}/api/v1/bookings/1/cancel
+### ยกเลิกการจองของตัวเอง: 204 (กดซ้ำได้ 409)
+POST {{api}}/bookings/{{booking.response.body.$.data.id}}/cancel
 X-User-ID: 1
