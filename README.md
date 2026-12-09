@@ -6,7 +6,7 @@ API สำหรับจองห้องประชุมภายในบ�
 
 ใช้ Go, Fiber v3, GORM และ PostgreSQL
 
-เอกสาร: [ERD](docs/erd.md) · [ฐานข้อมูล](docs/database.md) · [Schema](docs/schema.md) · [API Spec](docs/api-spec.md) · [ตัวอย่าง request](docs/requests.http)
+เอกสาร: [ERD](docs/erd.md) ([รูป](docs/erd.png)) · [ฐานข้อมูล](docs/database.md) · [Schema](docs/schema.md) · [API Spec](docs/api-spec.md) · [ตัวอย่าง request](docs/requests.http)
 
 ## 2. สิ่งที่ต้องติดตั้งก่อน
 
@@ -91,7 +91,7 @@ Remove-Item Env:RUN_DB_TEST
 
 ## 8. Assumption
 
-- ใช้ `schema.md` และ `erd.md` แทน `.sql` และ `.png` ตามที่พี่เลี้ยงอนุญาตให้ใช้ไฟล์ `.md`
+- ใช้ `schema.md` แทน `schema.sql` ตามที่โจทย์กำหนดให้ใช้ไฟล์ `.md` ส่วน ERD มีทั้ง `erd.png` และ `erd.md` (ดู unique และ check ได้ใน `erd.md`)
 - ชื่อห้องห้ามซ้ำในอาคารเดียวกัน แต่ต่างอาคารซ้ำได้
 - `floor` เป็นข้อความ เพื่อรองรับชั้นแบบ `B1` หรือ `G`
 - ความจุห้องอยู่ระหว่าง 1 ถึง 1000 คน
