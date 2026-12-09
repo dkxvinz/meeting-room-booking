@@ -67,7 +67,7 @@ X-User-ID: 5
 Content-Type: application/json
 
 {
-  "capacity": 0
+  "capacity": 10001
 }
 
 ### ปิดห้อง 4: 200
