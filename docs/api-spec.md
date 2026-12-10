@@ -47,6 +47,14 @@
 
 `200 OK` `{ "id": 1, "name": "Somchai", "role": "employee" }`
 
+### GET /api/v1/users
+ดูผู้ใช้ทั้งหมด · Role: ทุกคน  
+`200 OK`
+```json
+{ "data": [{ "id": 1, "name": "Somchai", "role": "employee" }] }
+```
+
+
 ### GET /api/v1/rooms
 ดูห้องทั้งหมด รวมห้องที่ปิด · Role: ทุกคน
 

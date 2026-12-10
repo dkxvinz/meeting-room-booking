@@ -13,6 +13,13 @@ X-User-ID: 1
 GET {{host}}/me
 X-User-ID: 999
 
+### ดูรายชื่อผู้ใช้: 200
+GET {{api}}/users
+X-User-ID: 1
+
+### ดูรายชื่อผู้ใช้ ไม่ส่ง X-User-ID: 401
+GET {{api}}/users
+
 ### ดูห้องทั้งหมด: 200
 GET {{api}}/rooms
 X-User-ID: 1

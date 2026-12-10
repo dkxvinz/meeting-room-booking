@@ -1,75 +1,56 @@
-# React + TypeScript + Vite
+# หน้าเว็บระบบจองห้องประชุม
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> ร่างแรก หัวข้อที่เขียนว่า "รอเขียน" จะเติมเมื่อทำส่วนนั้นเสร็จ
 
-Currently, two official plugins are available:
+## 1. ภาพรวม
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+หน้าเว็บสำหรับระบบจองห้องประชุม เรียกใช้ API จาก backend ในโปรเจกต์เดียวกัน พนักงานค้นหาห้องว่าง ดูตารางการใช้ห้อง จอง และยกเลิกการจองของตัวเองได้ ส่วน admin จัดการห้องได้ เลือกผู้ใช้จากเมนูด้านบนแทนการ login
 
-## React Compiler
+## 2. สิ่งที่ต้องติดตั้งก่อน
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| โปรแกรม | เวอร์ชันที่ใช้ |
+|---|---|
+| Node.js | 22.16.0 |
+| npm | 10.9.2 |
+| Docker Desktop | สำหรับรัน backend ดู [README หลัก](../README.md) |
 
-## Expanding the ESLint configuration
+## 3. วิธีรัน
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+รอเขียน
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 4. วิธีรัน test
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+รอเขียน
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 5. Environment variables
 
-```
+รอเขียน
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## 6. โครงสร้างโปรเจกต์
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+รอเขียน
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 7. การจัดการ CORS
 
-```
+รอเขียน
+
+## 8. การเปลี่ยนแปลง API
+
+| เปลี่ยนอะไร | เหตุผล |
+|---|---|
+| เพิ่ม `GET /api/v1/users` คืน `id`, `name`, `role` ของผู้ใช้ทุกคน เรียงตาม id | ตัวเลือกผู้ใช้ที่ส่วนหัวต้องแสดงรายชื่อผู้ใช้ทั้งหมด แต่ backend เดิมมีแค่ `/me` ที่ดูได้ทีละคน|
+
+อัปเดต `docs/api-spec.md` และ `docs/requests.http` ให้ตรงกันแล้ว
+
+## 9. วิธีจัดการ CSS และ library ที่เพิ่มเอง
+
+- **CSS:** Tailwind CSS เหตุผล: รอเขียน
+- **Library นอกเหนือจากที่โจทย์กำหนด:** รอเขียน
+
+## 10. สิ่งที่ยังไม่เสร็จหรือข้อจำกัด
+
+รอเขียน
+
+## 11. การใช้ AI
+
+รอเขียน
