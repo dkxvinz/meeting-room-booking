@@ -1,8 +1,3 @@
-function HomePage(){
-return(
-     <div>
-          <h1>หน้าหลัก ระบบจองห้องประชุม</h1>
-     </div>
-)
+export function HomePage() {
+  return <h1>หน้าหลัก</h1>
 }
-export default HomePage;

@@ -1,7 +1,8 @@
 import { Route, Routes } from "react-router";
-import { HomePage } from "./pages/homepage";
-import { Booking } from "./pages/booking";
-function App() {
+import { HomePage } from "./pages/homepage.tsx";
+import { Booking } from "./pages/booking.tsx";
+
+export function App() {
   return (
     <main>
       <Routes>
@@ -11,5 +12,3 @@ function App() {
     </main>
   );
 }
-
-export default App;

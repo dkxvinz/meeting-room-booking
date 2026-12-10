@@ -1,8 +1,3 @@
-function Booking(){
-     return(
-          <div>
-               <h1>หน้า การจองระบบจองห้องประชุม</h1>
-          </div>
-     )
+export function Booking() {
+  return <h1>หน้าการจองระบบจองห้องประชุม</h1>
 }
-export  default Booking;
