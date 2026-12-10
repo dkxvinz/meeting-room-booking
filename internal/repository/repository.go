@@ -12,6 +12,7 @@ import (
 type UserRepository interface {
 	//หาผู้ใช้จากId	ข้อมูลที่ส่งไป			ข้อมูลที่ได้กลับมา  ถ้าไม่เจอคืน ErrUserNotFound
 	FindByID(ctx context.Context, id uint) (*domain.User, error)
+	List(ctx context.Context) ([]domain.User, error)
 }
 
 // RoomRepository เข้าถึงข้อมูลห้องประชุม

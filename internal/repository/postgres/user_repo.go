@@ -33,3 +33,15 @@ func (r *UserRepo) FindByID(ctx context.Context, id uint) (*domain.User, error) 
 	u := userToDomain(m)
 	return &u, nil
 }
+
+func (r *UserRepo) List(ctx context.Context) ([]domain.User, error) {
+	var ms []UserModel
+	if err := r.db.WithContext(ctx).Order("id,name,role").Find(&ms).Error; err != nil {
+		return nil, fmt.Errorf("list users: %w", err)
+	}
+	users := make([]domain.User, 0, len(ms))
+	for _, m := range ms {
+		users = append(users, userToDomain(m))
+	}
+	return users, nil
+}

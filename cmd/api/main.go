@@ -46,11 +46,15 @@ func main() {
 	app.Use(handler.Auth(postgres.NewUserRepo(db)))
 	app.Get("/me", handler.Me)
 
+	userRepo := postgres.NewUserRepo(db)
+	userHandler := handler.NewUserHandler(service.NewUserService(userRepo))
+
 	// ประกอบชั้น: repository → service → handler
 	roomRepo := postgres.NewRoomRepo(db)
 	roomHandler := handler.NewRoomHandler(service.NewRoomService(roomRepo))
 
 	api := app.Group("/api/v1")
+	api.Get("/users", userHandler.List)
 	api.Get("/rooms", roomHandler.List)
 	api.Get("/rooms/available", roomHandler.FindAvailable)
 
