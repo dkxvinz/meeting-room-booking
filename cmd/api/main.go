@@ -67,7 +67,7 @@ func main() {
 	api.Post("/bookings", bookingHandler.Create)
 
 	api.Get("/bookings", bookingHandler.ListSchedule)
-	api.Get("/bookings/me", bookingHandler.ListSchedule)
+	api.Get("/bookings/me", bookingHandler.ListMine)
 	api.Post("/bookings/:id/cancel", bookingHandler.Cancel)
 
 	log.Fatal(app.Listen(":8080"))
