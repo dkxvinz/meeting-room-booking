@@ -140,3 +140,15 @@ X-User-ID: 2
 ### ยกเลิกการจองของตัวเอง: 204 (กดซ้ำได้ 409)
 POST {{api}}/bookings/{{booking.response.body.$.data.id}}/cancel
 X-User-ID: 1
+
+### ตารางการจองทุกห้อง ตั้งแต่ตอนนี้ไป 2 วัน: 200
+GET {{api}}/bookings?from={{$datetime iso8601}}&to={{$datetime iso8601 2 d}}
+X-User-ID: 1
+
+### ตารางการจอง ไม่ส่ง to: 400
+GET {{api}}/bookings?from={{$datetime iso8601}}
+X-User-ID: 1
+
+### ตารางการจอง ช่วงเกิน 7 วัน: 400
+GET {{api}}/bookings?from={{$datetime iso8601}}&to={{$datetime iso8601 8 d}}
+X-User-ID: 1

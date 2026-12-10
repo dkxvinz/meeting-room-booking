@@ -116,3 +116,19 @@ func TestCancel_NotOwner(t *testing.T) {
 		t.Fatalf("ต้องได้ FORBIDDEN แต่ได้: %v", err)
 	}
 }
+
+func TestListSchedule_ToBeforeFrom(t *testing.T) {
+	s := newTestService(&mockBookingRepo{})
+	_, err := s.ListSchedule(context.Background(), testNow, testNow.Add(-1*time.Hour))
+	if !errors.Is(err, domain.ErrValidation) {
+		t.Fatalf("ต้องได้ VALIDATION_ERROR แต่ได้: %v", err)
+	}
+}
+
+func TestListSchedule_OK(t *testing.T) {
+	s := newTestService(&mockBookingRepo{})
+	_, err := s.ListSchedule(context.Background(), testNow, testNow.Add(24*time.Hour))
+	if err != nil {
+		t.Fatalf("ช่วง 1 วันต้องผ่าน แต่ได้: %v", err)
+	}
+}

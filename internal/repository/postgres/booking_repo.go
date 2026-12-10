@@ -126,3 +126,22 @@ func (r *BookingRepo) Cancel(ctx context.Context, id uint, cancelledBy uint, now
 	}
 	return res.RowsAffected == 1, nil
 }
+
+// ListActive คืนการจองที่ยัง active และคาบเกี่ยวกับช่วง [from, to)
+func (r *BookingRepo) ListActive(ctx context.Context, from, to time.Time) ([]domain.Booking, error) {
+	var models []BookingModel
+	err := r.db.WithContext(ctx).
+		Where("status = ?", domain.BookingStatusActive).
+		Where("start_time < ? AND end_time > ?", to, from).
+		Order("room_id, start_time").
+		Find(&models).Error
+	if err != nil {
+		return nil, fmt.Errorf("list active bookings: %w", err)
+	}
+
+	bookings := make([]domain.Booking, len(models))
+	for i, m := range models {
+		bookings[i] = bookingToDomain(m)
+	}
+	return bookings, nil
+}

@@ -152,3 +152,37 @@ func queryInt(c fiber.Ctx, name string) (int, error) {
 	}
 	return int(n), nil
 }
+
+// scheduleResponse คือการจองที่แสดงในตารางรายวัน ไม่มีหัวข้อและคนจอง
+type scheduleResponse struct {
+	ID        uint      `json:"id"`
+	RoomID    uint      `json:"room_id"`
+	StartTime time.Time `json:"start_time"`
+	EndTime   time.Time `json:"end_time"`
+}
+
+// ListSchedule ตอบ GET /bookings?from=...&to=...
+func (h *BookingHandler) ListSchedule(c fiber.Ctx) error {
+	from, err := queryTime(c, "from")
+	if err != nil {
+		return err
+	}
+	to, err := queryTime(c, "to")
+	if err != nil {
+		return err
+	}
+	if from == nil || to == nil {
+		return domain.ErrValidation.WithMessage("ต้องส่ง from และ to")
+	}
+
+	bookings, err := h.bookings.ListSchedule(c.Context(), *from, *to)
+	if err != nil {
+		return err
+	}
+
+	res := make([]scheduleResponse, 0, len(bookings))
+	for _, b := range bookings {
+		res = append(res, scheduleResponse{ID: b.ID, RoomID: b.RoomID, StartTime: b.StartTime, EndTime: b.EndTime})
+	}
+	return c.JSON(fiber.Map{"data": res})
+}

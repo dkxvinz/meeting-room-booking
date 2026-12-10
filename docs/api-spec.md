@@ -152,3 +152,19 @@ Path: `id` integer
 `204 No Content`
 
 Errors: `400 VALIDATION_ERROR`, `403 FORBIDDEN`, `404 BOOKING_NOT_FOUND`, `409 BOOKING_ALREADY_CANCELLED`, `422 BOOKING_ALREADY_STARTED`
+
+
+### GET /api/v1/bookings
+ดูการจองที่ active ของทุกห้องที่คาบเกี่ยวกับช่วงเวลา สำหรับตารางการใช้ห้อง · Role:ทุกคน
+
+| Query | type | กฎ |
+|---|---|---|
+| from | datetime | required |
+| to | datetime | required, หลัง from ไม่เกิน 7 วัน |
+
+`200 OK` ไม่มีหัวข้อและผู้จอง เพราะเป็นการจองของคนอื่น
+```json
+{ "data": [{ "id": 1, "room_id": 1, "start_time": "2026-12-20T03:00:00Z", "end_time": "2026-12-20T04:00:00Z" }] }
+```
+
+Errors: `400 VALIDATION_ERROR`

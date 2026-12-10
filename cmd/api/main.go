@@ -66,7 +66,8 @@ func main() {
 	bookingHandler := handler.NewBookingHandler(service.NewBookingService(postgres.NewBookingRepo(db), roomRepo))
 	api.Post("/bookings", bookingHandler.Create)
 
-	api.Get("/bookings/me", bookingHandler.ListMine)
+	api.Get("/bookings", bookingHandler.ListSchedule)
+	api.Get("/bookings/me", bookingHandler.ListSchedule)
 	api.Post("/bookings/:id/cancel", bookingHandler.Cancel)
 
 	log.Fatal(app.Listen(":8080"))

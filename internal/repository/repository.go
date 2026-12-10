@@ -32,4 +32,5 @@ type BookingRepository interface {
 	FindByID(ctx context.Context, id uint) (*domain.Booking, error)
 	ListByUser(ctx context.Context, userID uint, filter domain.BookingFilter) ([]domain.Booking, int64, error)
 	Cancel(ctx context.Context, id uint, cancelledBy uint, now time.Time) (bool, error)
+	ListActive(ctx context.Context, from, to time.Time) ([]domain.Booking, error)
 }

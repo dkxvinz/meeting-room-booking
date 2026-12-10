@@ -139,3 +139,14 @@ func (s *BookingService) ListMine(ctx context.Context, userID uint, filter *doma
 	// 4. ให้ repo ดึงข้อมูล
 	return s.bookings.ListByUser(ctx, userID, *filter)
 }
+
+// ListSchedule คืนการจองที่ active ของทุกห้องในช่วงเวลาที่ขอ ไม่เกิน 7 วัน
+func (s *BookingService) ListSchedule(ctx context.Context, from, to time.Time) ([]domain.Booking, error) {
+	if !to.After(from) {
+		return nil, domain.ErrValidation.WithMessage("to ต้องอยู่หลัง from")
+	}
+	if to.Sub(from) > 7*24*time.Hour {
+		return nil, domain.ErrValidation.WithMessage("ช่วงเวลาต้องไม่เกิน 7 วัน")
+	}
+	return s.bookings.ListActive(ctx, from, to)
+}

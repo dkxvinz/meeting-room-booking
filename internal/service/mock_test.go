@@ -2,6 +2,7 @@ package service
 
 import (
 	"context"
+	"time"
 
 	"github.com/kalab/meeting-room-booking/internal/domain"
 	"github.com/kalab/meeting-room-booking/internal/repository"
@@ -33,4 +34,8 @@ func (m *mockBookingRepo) CreateIfAvailable(ctx context.Context, booking *domain
 
 func (m *mockBookingRepo) FindByID(ctx context.Context, id uint) (*domain.Booking, error) {
 	return m.booking, nil
+}
+
+func (m *mockBookingRepo) ListActive(ctx context.Context, from, to time.Time) ([]domain.Booking, error) {
+	return nil, nil
 }
