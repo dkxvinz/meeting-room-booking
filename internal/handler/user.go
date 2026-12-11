@@ -6,7 +6,7 @@ import (
 	"github.com/kalab/meeting-room-booking/internal/service"
 )
 
-// UserHandler รับ request เกี่ยวกับห้อง
+// UserHandler รับ request เกี่ยวกับผู้ใช้
 type UserHandler struct {
 	users *service.UserService
 }
@@ -22,23 +22,23 @@ type userResponse struct {
 	Role domain.Role `json:"role"`
 }
 
-func toUserResponse(r domain.User) userResponse {
+func toUserResponse(u domain.User) userResponse {
 	return userResponse{
-		ID:   r.ID,
-		Name: r.Name,
-		Role: r.Role,
+		ID:   u.ID,
+		Name: u.Name,
+		Role: u.Role,
 	}
 }
 
 func toUserResponses(users []domain.User) []userResponse {
 	res := make([]userResponse, 0, len(users))
-	for _, r := range users {
-		res = append(res, toUserResponse(r))
+	for _, u := range users {
+		res = append(res, toUserResponse(u))
 	}
 	return res
 }
 
-// List ตอบ GET /rooms
+// List ตอบ GET /api/v1/users
 func (h *UserHandler) List(c fiber.Ctx) error {
 	users, err := h.users.List(c.Context())
 	if err != nil {

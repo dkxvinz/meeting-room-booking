@@ -2,6 +2,9 @@ module github.com/kalab/meeting-room-booking
 
 go 1.27.4
 
+// frontend/node_modules มี package ที่แถมไฟล์ .go มาด้วย ไม่ให้ go test ./... เข้าไปสแกน
+ignore ./frontend
+
 require (
 	github.com/gofiber/fiber/v3 v3.7.0
 	github.com/joho/godotenv v1.5.1
