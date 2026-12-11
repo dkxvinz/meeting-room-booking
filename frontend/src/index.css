@@ -1,1 +1,47 @@
 @import "tailwindcss";
+
+/* สีและฟอนต์ของทั้งเว็บ: Tailwind v4 สร้าง class ให้จากตัวแปรใน @theme
+   เช่น --color-brand-700 → bg-brand-700, text-brand-700 */
+@theme {
+  --font-sans: "Noto Sans Thai", ui-sans-serif, system-ui, sans-serif;
+
+  /* เขียวเข้ม โทนสนามหญ้า */
+  --color-brand-50: #eef6ef;
+  --color-brand-100: #d6eadb;
+  --color-brand-200: #aed4b8;
+  --color-brand-500: #3f8a57;
+  --color-brand-600: #2f7046;
+  --color-brand-700: #245a39;
+  --color-brand-800: #1b452c;
+  --color-brand-900: #123020;
+
+  /* ตัวอักษรและพื้นหลังโทนเทา-ดำ */
+  --color-ink-50: #f5f6f4;
+  --color-ink-100: #eceeea;
+  --color-ink-200: #dcdfd9;
+  --color-ink-400: #9aa09a;
+  --color-ink-500: #6f756f;
+  --color-ink-700: #3a3f3b;
+  --color-ink-900: #141715;
+
+  --radius-card: 1.75rem;
+}
+
+body {
+  @apply bg-ink-50 font-sans text-ink-900 antialiased;
+}
+
+/* ช่องวันที่/เวลาบน iOS Safari: มีความกว้างขั้นต่ำของตัวเอง (ไม่ฟัง w-full จึงล้นกรอบ)
+   และตอนยังว่างความสูงยุบ → ปิดหน้าตาเดิมของ iOS ให้ขนาดเป็นไปตาม class ของเรา */
+input[type="date"],
+input[type="time"] {
+  -webkit-appearance: none;
+  appearance: none;
+  min-width: 0;
+}
+
+/* ข้อความในช่องวันที่ของ iOS ชิดกลางและไม่มีความสูงตอนว่าง → ชิดซ้ายเหมือนช่องอื่น และกันยุบ */
+input::-webkit-date-and-time-value {
+  min-height: 1.5em;
+  text-align: left;
+}
