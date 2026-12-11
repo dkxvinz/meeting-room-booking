@@ -9,8 +9,9 @@ import (
 	"github.com/kalab/meeting-room-booking/internal/domain"
 )
 
-// test date : 1 ธ.ค. 2026 เวลา 09:00 UTC
-var testNow = time.Date(2026, 12, 1, 9, 0, 0, 0, time.UTC)
+// test date : 1 ธ.ค. 2026 เวลา 02:00 UTC = 09:00 เวลาไทย
+// (ต้องเป็นช่วงเช้าเวลาไทย การจองตัวอย่างและกรณี 4 ชั่วโมงจึงอยู่ในเวลาทำการ 08:00–20:00)
+var testNow = time.Date(2026, 12, 1, 2, 0, 0, 0, time.UTC)
 
 // newTestBooking คืนการจองที่ถูกทุกกฎ: เริ่มอีก1ชั่วโมง นาน1ชั่วโมง
 func newTestBooking() *domain.Booking {
@@ -122,6 +123,22 @@ func TestListSchedule_ToBeforeFrom(t *testing.T) {
 	_, err := s.ListSchedule(context.Background(), testNow, testNow.Add(-1*time.Hour))
 	if !errors.Is(err, domain.ErrValidation) {
 		t.Fatalf("ต้องได้ VALIDATION_ERROR แต่ได้: %v", err)
+	}
+}
+
+func TestListSchedule_MoreThan7Days(t *testing.T) {
+	s := newTestService(&mockBookingRepo{})
+	_, err := s.ListSchedule(context.Background(), testNow, testNow.Add(7*24*time.Hour+time.Minute))
+	if !errors.Is(err, domain.ErrValidation) {
+		t.Fatalf("ช่วงเกิน 7 วันต้องได้ VALIDATION_ERROR แต่ได้: %v", err)
+	}
+}
+
+func TestListSchedule_Exactly7Days(t *testing.T) {
+	s := newTestService(&mockBookingRepo{})
+	_, err := s.ListSchedule(context.Background(), testNow, testNow.Add(7*24*time.Hour))
+	if err != nil {
+		t.Fatalf("ช่วงพอดี 7 วันต้องผ่าน แต่ได้: %v", err)
 	}
 }
 

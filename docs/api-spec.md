@@ -3,7 +3,7 @@
 ## 1. ข้อตกลงร่วม
 
 - Base path: `/api/v1` (ยกเว้น `/health` และ `/me`)
-- Header: `X-User-ID` ต้องส่งทุกครั้ง ยกเว้น `/health`
+- Header: `X-User-ID` ต้องส่งทุกครั้ง ยกเว้น `/health` และ `GET /api/v1/users` (หน้าเว็บต้องได้รายชื่อก่อน ผู้ใช้ถึงจะเลือกตัวเองได้)
 - Request ที่มี body ต้องส่ง `Content-Type: application/json`
 - วันเวลา: ISO 8601 พร้อม timezone เช่น `2026-12-20T03:00:00Z` ระบบตอบกลับเป็น UTC
 - ถ้าส่งเวลาแบบ `+07:00` ใน URL ต้องเขียน `+` เป็น `%2B`
@@ -29,6 +29,7 @@
 | BOOKING_IN_PAST | 422 | จองเวลาที่ผ่านไปแล้ว |
 | INVALID_DURATION | 422 | ไม่อยู่ระหว่าง 30 นาทีถึง 4 ชั่วโมง |
 | BOOKING_TOO_FAR_AHEAD | 422 | จองล่วงหน้าเกิน 30 วัน |
+| OUTSIDE_BUSINESS_HOURS | 422 | เวลาเริ่มก่อน 08:00 หรือเวลาจบหลัง 20:00 (เวลาไทย) |
 | BOOKING_ALREADY_STARTED | 422 | ยกเลิกหลังเวลาเริ่ม |
 | REQUEST_ERROR | 4xx | เรียก URL หรือ method ที่ไม่มี (404, 405) |
 | INTERNAL_SERVER_ERROR | 500 | ระบบขัดข้อง เกิดได้ทุก endpoint |
@@ -48,7 +49,7 @@
 `200 OK` `{ "id": 1, "name": "Somchai", "role": "employee" }`
 
 ### GET /api/v1/users
-ดูผู้ใช้ทั้งหมด · Role: ทุกคน  
+ดูผู้ใช้ทั้งหมด · Role: ทุกคน · **ไม่ต้องส่ง `X-User-ID`**  
 `200 OK`
 ```json
 { "data": [{ "id": 1, "name": "Somchai", "role": "employee" }] }
@@ -123,12 +124,14 @@ Errors: `400 VALIDATION_ERROR`, `403 FORBIDDEN`, `404 ROOM_NOT_FOUND`
 | start_time | datetime | required, ไม่ใช่อดีต และล่วงหน้าไม่เกิน 30 วัน |
 | end_time | datetime | required, หลัง start_time 30 นาทีถึง 4 ชั่วโมง |
 
+เวลาทำการ: `start_time` ไม่ก่อน 08:00 และ `end_time` ไม่หลัง 20:00 ของวันเดียวกัน **ตามเวลาไทย (UTC+7)** ส่งเวลามาเป็น timezone ไหนก็ได้ server แปลงเป็นเวลาไทยก่อนตรวจ
+
 `201 Created`
 ```json
 { "data": { "id": 1, "room_id": 1, "user_id": 1, "title": "ประชุมทีม", "attendees": 5, "start_time": "2026-12-20T03:00:00Z", "end_time": "2026-12-20T04:00:00Z", "status": "active" } }
 ```
 
-Errors: `400 VALIDATION_ERROR`, `404 ROOM_NOT_FOUND`, `409 ROOM_NOT_AVAILABLE`, `422 BOOKING_IN_PAST`, `422 INVALID_DURATION`, `422 BOOKING_TOO_FAR_AHEAD`, `422 ROOM_INACTIVE`, `422 CAPACITY_EXCEEDED`
+Errors: `400 VALIDATION_ERROR`, `404 ROOM_NOT_FOUND`, `409 ROOM_NOT_AVAILABLE`, `422 BOOKING_IN_PAST`, `422 INVALID_DURATION`, `422 BOOKING_TOO_FAR_AHEAD`, `422 OUTSIDE_BUSINESS_HOURS`, `422 ROOM_INACTIVE`, `422 CAPACITY_EXCEEDED`
 
 ### GET /api/v1/bookings/me
 ดูการจองของตัวเอง เรียงตามเวลาเริ่ม · Role: ทุกคน

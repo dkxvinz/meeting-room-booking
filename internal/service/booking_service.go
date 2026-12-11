@@ -55,6 +55,11 @@ func (s *BookingService) Create(ctx context.Context, booking *domain.Booking) er
 		return domain.ErrInvalidDuration
 	}
 
+	// 3.1 อยู่ในเวลาทำการ 08:00–20:00 เวลาไทย
+	if !withinBusinessHours(booking.StartTime, booking.EndTime) {
+		return domain.ErrOutsideBusinessHours
+	}
+
 	// 4. ล่วงหน้าไม่เกิน 30 วัน
 	if booking.StartTime.After(now.AddDate(0, 0, 30)) {
 		return domain.ErrBookingTooFarAhead

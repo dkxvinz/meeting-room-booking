@@ -109,6 +109,12 @@ var (
 		HTTPStatus: http.StatusUnprocessableEntity,
 	}
 
+	ErrOutsideBusinessHours = &AppError{ // เวลาเริ่ม/จบไม่อยู่ใน 08:00–20:00 เวลาไทย
+		Code:       "OUTSIDE_BUSINESS_HOURS",
+		Message:    "จองได้เฉพาะเวลา 08:00–20:00 น.",
+		HTTPStatus: http.StatusUnprocessableEntity,
+	}
+
 	ErrBookingAlreadyStarted = &AppError{
 		Code:       "BOOKING_ALREADY_STARTED",
 		Message:    "ยกเลิกไม่ได้เพราะถึงเวลาเริ่มแล้ว",

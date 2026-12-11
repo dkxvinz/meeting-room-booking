@@ -1,6 +1,8 @@
 # กดจากบนลงล่าง ใช้ผู้ใช้จาก seed: 1 Somchai, 2 Suda (employee), 5 Admin1 (admin)
 @host = http://localhost:8080
 @api = {{host}}/api/v1
+# วันพรุ่งนี้ตามเครื่อง ใช้ประกอบเวลาไทย เช่น {{tomorrow}}T10:00:00+07:00 (จองได้เฉพาะ 08:00–20:00 เวลาไทย)
+@tomorrow = {{$localDatetime 'YYYY-MM-DD' 1 d}}
 
 ### เช็ก server: 200
 GET {{host}}/health
@@ -13,11 +15,7 @@ X-User-ID: 1
 GET {{host}}/me
 X-User-ID: 999
 
-### ดูรายชื่อผู้ใช้: 200
-GET {{api}}/users
-X-User-ID: 1
-
-### ดูรายชื่อผู้ใช้ ไม่ส่ง X-User-ID: 401
+### ดูรายชื่อผู้ใช้ ไม่ต้องส่ง X-User-ID: 200 (หน้าเว็บต้องได้รายชื่อก่อนเลือกผู้ใช้)
 GET {{api}}/users
 
 ### ดูห้องทั้งหมด: 200
@@ -85,7 +83,7 @@ X-User-ID: 5
 POST {{api}}/rooms/999/deactivate
 X-User-ID: 5
 
-### จองห้อง 1 พรุ่งนี้ 1 ชั่วโมง: 201
+### จองห้อง 1 พรุ่งนี้ 10:00–11:00 เวลาไทย: 201
 # @name booking
 POST {{api}}/bookings
 X-User-ID: 1
@@ -95,8 +93,8 @@ Content-Type: application/json
   "room_id": 1,
   "title": "ประชุมทีม",
   "attendees": 5,
-  "start_time": "{{$datetime iso8601 24 h}}",
-  "end_time": "{{$datetime iso8601 25 h}}"
+  "start_time": "{{tomorrow}}T10:00:00+07:00",
+  "end_time": "{{tomorrow}}T11:00:00+07:00"
 }
 
 ### จองซ้อนกับรายการข้างบน: 409
@@ -108,8 +106,8 @@ Content-Type: application/json
   "room_id": 1,
   "title": "ประชุมซ้อน",
   "attendees": 5,
-  "start_time": "{{$datetime iso8601 24 h}}",
-  "end_time": "{{$datetime iso8601 25 h}}"
+  "start_time": "{{tomorrow}}T10:00:00+07:00",
+  "end_time": "{{tomorrow}}T11:00:00+07:00"
 }
 
 ### จองเกินความจุ ห้อง 3 จุ 10 คน: 422
@@ -121,8 +119,21 @@ Content-Type: application/json
   "room_id": 3,
   "title": "ประชุมใหญ่",
   "attendees": 11,
-  "start_time": "{{$datetime iso8601 24 h}}",
-  "end_time": "{{$datetime iso8601 25 h}}"
+  "start_time": "{{tomorrow}}T10:00:00+07:00",
+  "end_time": "{{tomorrow}}T11:00:00+07:00"
+}
+
+### จองเลยเวลาทำการ 19:30–20:30 เวลาไทย: 422 OUTSIDE_BUSINESS_HOURS
+POST {{api}}/bookings
+X-User-ID: 1
+Content-Type: application/json
+
+{
+  "room_id": 1,
+  "title": "ประชุมเย็น",
+  "attendees": 5,
+  "start_time": "{{tomorrow}}T19:30:00+07:00",
+  "end_time": "{{tomorrow}}T20:30:00+07:00"
 }
 
 ### ดูการจองของฉัน: 200
