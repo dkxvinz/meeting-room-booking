@@ -8,8 +8,9 @@ const (
 	closeHour = 20
 )
 
-// เวลาไทย UTC+7 ไม่มีเวลาออมแสง จึงใช้ FixedZone ได้
-// (ไม่ใช้ time.LoadLocation เพราะบน Windows ที่ไม่มีฐานข้อมูล timezone จะโหลดไม่ได้)
+// UTC+7 ตลอดทั้งปี ไม่เคยเลื่อนนาฬิกา เพราะไม่มีเวลาออมแสง(DST) จึงใช้ FixedZone ได้
+// (ไม่ใช้ time.LoadLocation เพราะต้องมีฐานข้อมูล timezone บนเครื่องที่รัน
+// image alpine ใน Dockerfile ไม่มี จะได้ error "unknown time zone")
 var thaiTime = time.FixedZone("Asia/Bangkok", 7*60*60)
 
 // withinBusinessHours: เวลาเริ่มไม่ก่อน 08:00 และเวลาจบไม่เกิน 20:00 ของวันเดียวกับเวลาเริ่ม (ตามเวลาไทย)
